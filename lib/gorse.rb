@@ -12,7 +12,7 @@ class Feedback
     @timestamp = timestamp
   end
 
-  def to_json(options = {})
+  def to_json(_options = {})
     data = {
       'FeedbackType' => @feedback_type,
       'UserId' => @user_id,
