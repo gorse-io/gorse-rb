@@ -43,7 +43,7 @@ client.insert_item({
 
 # Insert feedbacks
 client.insert_feedback([
-    { 'FeedbackType' => 'star', 'UserId' => 'bob', 'ItemId' => 'vuejs:vue',            'Timestamp' => '2022-02-24T00:00:00Z' },
+    Feedback.new('star', 'bob', 'vuejs:vue', 1.0, '2022-02-24T00:00:00Z', labels: { 'device' => 'smartphone' }),
     { 'FeedbackType' => 'star', 'UserId' => 'bob', 'ItemId' => 'd3:d3',                 'Timestamp' => '2022-02-25T00:00:00Z' },
     { 'FeedbackType' => 'star', 'UserId' => 'bob', 'ItemId' => 'dogfalo:materialize',   'Timestamp' => '2022-02-26T00:00:00Z' },
     { 'FeedbackType' => 'star', 'UserId' => 'bob', 'ItemId' => 'mozilla:pdf.js',        'Timestamp' => '2022-02-27T00:00:00Z' },

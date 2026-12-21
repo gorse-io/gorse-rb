@@ -4,12 +4,13 @@ require 'uri'
 require 'time'
 
 class Feedback
-  def initialize(feedback_type, user_id, item_id, value, timestamp)
+  def initialize(feedback_type, user_id, item_id, value, timestamp, labels: nil)
     @feedback_type = feedback_type
     @user_id = user_id
     @item_id = item_id
     @value = value
     @timestamp = timestamp
+    @labels = labels
   end
 
   def to_json(_options = {})
@@ -20,8 +21,11 @@ class Feedback
     }
     data['Value'] = @value unless @value.nil?
     data['Timestamp'] = @timestamp
+    data['Labels'] = @labels unless @labels.nil?
     JSON.generate(data)
   end
+
+  attr_reader :user_id, :item_id, :labels
 end
 
 class RowAffected

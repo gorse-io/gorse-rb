@@ -84,16 +84,18 @@ class TestGorse < Test::Unit::TestCase
 
     now = Time.now.utc.iso8601
     feedbacks = [
-      { 'FeedbackType' => 'watch', 'UserId' => '2000', 'ItemId' => '1', 'Value' => 1.0, 'Timestamp' => now, 'Comment' => '' },
-      { 'FeedbackType' => 'watch', 'UserId' => '2000', 'ItemId' => '1060', 'Value' => 2.0, 'Timestamp' => now, 'Comment' => '' },
-      { 'FeedbackType' => 'watch', 'UserId' => '2000', 'ItemId' => '11', 'Value' => 3.0, 'Timestamp' => now, 'Comment' => '' }
+      Feedback.new('watch', '2000', '1', 1.0, now),
+      Feedback.new('watch', '2000', '1060', 2.0, now, labels: { 'device' => 'smartphone' }),
+      Feedback.new('watch', '2000', '11', 3.0, now)
     ]
-    feedbacks.each { |fb| @client.delete_feedbacks(fb['UserId'], fb['ItemId']) }
+    feedbacks.each { |fb| @client.delete_feedbacks(fb.user_id, fb.item_id) }
     r = @client.insert_feedback(feedbacks)
     assert_equal(3, r.row_affected)
 
     user_feedback = @client.list_feedbacks('watch', '2000')
     assert_equal(feedbacks.length, user_feedback.length)
+    labeled = user_feedback.find { |fb| fb['ItemId'] == '1060' }
+    assert_equal({ 'device' => 'smartphone' }, labeled.fetch('Labels'))
 
     r = @client.delete_feedback('watch', '2000', '1')
     assert_equal(1, r.row_affected)
