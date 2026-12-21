@@ -264,8 +264,8 @@ class Gorse
     RowAffected.from_json(request('POST', '/api/users', users))
   end
 
-  def update_user(user_id, user_patch)
-    RowAffected.from_json(request('PATCH', "/api/user/#{escape(user_id)}", user_patch))
+  def update_user(user_id, user_patch, merge_labels = false)
+    RowAffected.from_json(request('PATCH', "/api/user/#{escape(user_id)}?mergeLabels=#{merge_labels}", user_patch))
   end
 
   def get_user(user_id)
@@ -289,8 +289,8 @@ class Gorse
     RowAffected.from_json(request('POST', '/api/items', items))
   end
 
-  def update_item(item_id, item_patch)
-    RowAffected.from_json(request('PATCH', "/api/item/#{escape(item_id)}", item_patch))
+  def update_item(item_id, item_patch, merge_labels = false)
+    RowAffected.from_json(request('PATCH', "/api/item/#{escape(item_id)}?mergeLabels=#{merge_labels}", item_patch))
   end
 
   def get_item(item_id)
@@ -312,7 +312,7 @@ class Gorse
   private
 
   def escape(s)
-    URI.encode_www_form_component(s.to_s)
+    URI.encode_www_form_component(s.to_s).gsub('+', '%20')
   end
 
   def request(method, path, body = nil, extra_headers = {})

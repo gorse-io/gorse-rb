@@ -26,6 +26,17 @@ class TestGorse < Test::Unit::TestCase
     assert_equal(1, r.row_affected)
     resp = @client.get_user('1000')
     assert_equal(user, resp)
+
+    labels = { 'profile' => { 'keep' => 'yes', 'obsolete' => 'old' } }
+    r = @client.update_user('1000', { 'Labels' => labels })
+    assert_equal(1, r.row_affected)
+    resp = @client.get_user('1000')
+    assert_equal(labels, resp['Labels'])
+
+    patch = UserPatch.new(labels: { 'profile' => { 'obsolete' => nil, 'new' => 'value' } })
+    @client.update_user('1000', patch, true)
+    assert_equal({ 'profile' => { 'keep' => 'yes', 'new' => 'value' } }, @client.get_user('1000')['Labels'])
+
     r = @client.delete_user('1000')
     assert_equal(1, r.row_affected)
     begin
@@ -64,10 +75,16 @@ class TestGorse < Test::Unit::TestCase
     resp = @client.get_item('2000')
     assert_equal(item, resp)
 
-    r = @client.update_item('2000', { 'Comment' => '小黄人 (2015)' })
+    labels = { 'profile' => { 'keep' => 'yes', 'obsolete' => 'old' } }
+    r = @client.update_item('2000', { 'Labels' => labels, 'Comment' => '小黄人 (2015)' })
     assert_equal(1, r.row_affected)
     resp = @client.get_item('2000')
+    assert_equal(labels, resp['Labels'])
     assert_equal('小黄人 (2015)', resp['Comment'])
+
+    patch = ItemPatch.new(labels: { 'profile' => { 'obsolete' => nil, 'new' => 'value' } })
+    @client.update_item('2000', patch, true)
+    assert_equal({ 'profile' => { 'keep' => 'yes', 'new' => 'value' } }, @client.get_item('2000')['Labels'])
 
     r = @client.delete_item('2000')
     assert_equal(1, r.row_affected)
