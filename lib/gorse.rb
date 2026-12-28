@@ -191,6 +191,15 @@ class ItemIterator
 end
 
 class Gorse
+  class Error < StandardError
+    attr_reader :status_code
+
+    def initialize(status_code, message)
+      super(message)
+      @status_code = status_code
+    end
+  end
+
   def initialize(endpoint, api_key = "")
     @endpoint = endpoint
     @api_key = api_key
@@ -337,7 +346,7 @@ class Gorse
       h.request(req)
     end
     unless response.is_a?(Net::HTTPSuccess)
-      raise "HTTP #{response.code}: #{response.body}"
+      raise Error.new(response.code.to_i, response.body)
     end
     response.body
   end
