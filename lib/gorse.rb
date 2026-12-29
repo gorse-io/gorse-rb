@@ -194,7 +194,7 @@ class Gorse
   class Error < StandardError
     attr_reader :status_code, :request_id
 
-    def initialize(status_code, message, request_id = '')
+    def initialize(status_code, message, request_id)
       super(message)
       @status_code = status_code
       @request_id = request_id
