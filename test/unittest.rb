@@ -41,6 +41,7 @@ class TestGorse < Test::Unit::TestCase
     assert_equal(1, r.row_affected)
     error = assert_raise(Gorse::Error) { @client.get_user('1000') }
     assert_equal(404, error.status_code)
+    assert(!error.request_id.empty?)
   end
 
   def test_items
@@ -86,6 +87,7 @@ class TestGorse < Test::Unit::TestCase
     assert_equal(1, r.row_affected)
     error = assert_raise(Gorse::Error) { @client.get_item('2000') }
     assert_equal(404, error.status_code)
+    assert(!error.request_id.empty?)
   end
 
   def test_feedback
